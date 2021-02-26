@@ -13,11 +13,11 @@ Things you may want to cover:
 
 * Creating Docker image
 
-* Creating an EC2 instance
+* Creating EC2 instance
 
 * Installing Docker on EC2 instance
 
-* Run Photosite web application on Rails within EC2 instance from Docker
+* Run Photosite web application on Rails within EC2 insatnce from Docker
 
 
 
@@ -54,7 +54,7 @@ Things you may want to cover:
     
 # 3. Modified the rails & rake file by adding as : #!/usr/bin/env ruby
   	
-# 4. Downloaded and ran the below commands as part of Amazon Active storage installation:
+# 4. Downloaded and ran below commands as part of Amazon Active storage installation:
 
 	rails active_storage:install
 	rails generate scaffold post title:string body:string
@@ -166,88 +166,90 @@ In order to re-generate the cred file and open it rean below commands:
 
 # 9. AWS S3 Bucket creation
 * Logged into AWS console via AWS Educate account
-* Created a bucket in S3 named::photobooth-rubyonrails
-* Uploaded all the  Photosite images in the S3 bucket and made each image public (referred QwikLabs Tutorial for S3 bucket)
+* Created a bucket in S3 named as : photobooth-rubyonrails
+* Uploaded all the  Photosite images in S3 bucket and made each images public (referred QwikLabs Tuitorial for S3 bucket)
 
-# 9. Docker set up in the local machine
+# 9. Docker set up in local machine
 * Launched Docker from terminal 
-* Changed path to the directory where code for Photosite application on rails is stored
+* Changed path to the directory where code for Photosite applicatiion on rails is stored
 * Created Dockerfile as shown below:
 		
 
-    FROM ruby:3.0.0-preview2-buster
-    
-    # throw errors if Gemfile has been modified since Gemfile.lock
-    # RUN bundle config --global frozen 1
-    
-    RUN mkdir -p /usr/src/app
-    WORKDIR /usr/src/app
-    
-    EXPOSE 3000
-    CMD ["rails", "server", "-b", "0.0.0.0"]
-    
-    RUN apt-get update && apt-get install -y nodejs --no-install-recommends && rm -rf /var/lib/apt/lists/*
-    
-    COPY Gemfile /usr/src/app/
-    
-    # Uncomment the line below if Gemfile.lock is maintained outside of build process
-    # COPY Gemfile.lock /usr/src/app/
-    
-    
-    RUN bundle install
-    
-    COPY . /usr/src/app
+		FROM ruby:3.0.0-preview2-buster
+		
+		# throw errors if Gemfile has been modified since Gemfile.lock
+		# RUN bundle config --global frozen 1
+		
+		RUN mkdir -p /usr/src/app
+		WORKDIR /usr/src/app
+		
+		EXPOSE 3000
+		CMD ["rails", "server", "-b", "0.0.0.0"]
+		
+		RUN apt-get update && apt-get install -y nodejs --no-install-recommends && rm -rf /var/lib/apt/lists/*
+		
+		COPY Gemfile /usr/src/app/
+		
+		# Uncomment the line below if Gemfile.lock is maintained outside of build process
+		# COPY Gemfile.lock /usr/src/app/
+		
+		
+		RUN bundle install
+		
+		COPY . /usr/src/app
+		
 
-
-* After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using the below command:
+* After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using below command:
 	
-	docker build -t sample .
+		docker build -t sample .
 	
 * Checked the created using below command:
 	
-	docker images
+		docker images
 	
 * In order to connect Rails application to AWS S3 to fetch the photos passed AWS credentials from local system using below command:
 
-	docker run -p 3000:3000 -e AWS_ACCESS_KEY_ID=<> -e AWS_SECRET_ACCESS_KEY=<> -e AWS_SESSION_TOKEN=<> -e REGISTRY_STORAGE_S3_REGION=us-east-1 -e REGISTRY_STORAGE_S3_BUCKET=photosite-on-rubyrails sample
+		docker run -p 3000:3000 -e AWS_ACCESS_KEY_ID=<> -e AWS_SECRET_ACCESS_KEY=<> -e AWS_SESSION_TOKEN=<> -e REGISTRY_STORAGE_S3_REGION=us-east-1 -e REGISTRY_STORAGE_S3_BUCKET=photosite-on-rubyrails sample
 
-* Application was up and running on:: localhost:3000/index/
+* Application was up and running on local host: localhost:3000/index/
 * Once application was up and running on local pushed the image to  DockerHub from where EC2 instance could fetch the image:
 	
-	Using image id tag the image:
-	
-	docker images
-	docker tag <IMAGE ID> basudha947/sample:<TAG NAME>
-	
-	Then image to the repository:
-	
-	docker push basudha947/sample
+		Using image id tag the image:
+		
+		docker images
+		docker tag <IMAGE ID> basudha947/sample:<TAG NAME>
+		
+		Then image to the repository:
+		
+		docker push basudha947/sample
 
 # 9. Launch AWS EC2 instance:
 
 * Logged into AWS console via AWS Educate account
-* Launched an EC2 instance with the below configuration:
+* Launched an EC2 instance with below configuration:
+
+
 		Amazon Machine Image:: Amazon Linux 2 AMI as 
 		Instance Type::t3.micro
 		Configuration Security Group: Added new rule for Custom SSH with port 0-3000
 		Review Instance Launch: Generated a new key pair::EC2-docker.pem and downloaded it		
 		
-* Once EC2 instance was launched clicked into "View instances" to check the status of the instance created
+* Once EC2 insatnce was launched clicked into "View instances" to check the status of the instance created
 
 # 9. Created IAM role & added  this role to EC2 instance so that EC2 instance could have full access to S3 buckets 
 
 * A new IAM role is required to connect S3 from EC2 instance so that when the Web application is launched on EC2 instance, EC2 instance could access to S3 bucket
-* From AWS-Console created a new role "IAM-->Roles-->Create Role" with the below configuration:
+* From AWS-Console created a new role "IAM-->Roles-->Create Role" with below configuration:
 		Choose a use case: EC2
 		FilterPolicies: AmazonS3FullAccess
 		RoleName: Full_S3_access_from_EC2
 		
 * From AWS-Console  "EC2-->Instances-->Select the instance created above-->Actions-->Security-->Modify IAM Role" then select Full_S3_access_from_EC2 from drop down and "Save" it.
 
-# 9. Connect EC2 instance, download Docker, pull Docker image from Docker Hub, and run the Rails application on an EC2 instance:
+# 9. Connect EC2 instance, download Docker, pull Docker imahe from Docker Hub and run the Rails application on EC2 instance:
 
-* Select the EC2 instance created for the Rails application and click on Connect.
-* A new tab opens where the below commands are given in order to connect EC2 from the terminal:
+* Select the EC2 insatnce created for Rails application and click on Connect.
+* A new tab opens where the below commands are given in order to connect EC2 from terminal:
 		instance ID
 
 		<instance>
@@ -313,7 +315,7 @@ In order to re-generate the cred file and open it rean below commands:
 		//run the docker image
 		docker run -p 3000:3000 basudha947/sample:firsttry
 	
-	Once the docker image is successfully running, click  on the Public IPv4 address with 3000
+	Once docker image is successfully running, click  on the Public IPv4 address with :3000
 
 Congratulations! Rails application for Photosite is up and running 
 		
