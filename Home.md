@@ -9,19 +9,19 @@ Things you may want to cover:
 
 * System dependencies
 
-* Creation of S3 bucket under AWS-Console
+* Creation of **S3** bucket under AWS-Console
 
 * Creating Docker image
 
-* Creating EC2 instance
+* Creating **EC2** instance
 
-* Installing Docker on EC2 instance
+* Installing Docker on **EC2** instance
 
-* Run Photosite web application on Rails within EC2 insatnce from Docker
+* Run Photosite web application on Rails within EC2 instance from **Docker**
 
 
 
-# 1. Modified the Gemfile and added below contents:
+#  Modified the Gemfile and added below contents:
 		gem 'aws-sdk-s3', require: false
 		gem 'ox'
 		gem 'uuid', '~> 2.3', '>= 2.3.8'
@@ -32,7 +32,7 @@ Things you may want to cover:
     bundle update
 
 
-# 3. Modified photo_controller.rb to add below lines to connect to S3:
+#  Modified photo_controller.rb to add below lines to connect to S3:
 
 
 	require 'rubygems'
@@ -52,14 +52,14 @@ Things you may want to cover:
       photo.file_name = url
     end
     
-# 3. Modified the rails & rake file by adding as : #!/usr/bin/env ruby
+#  Modified the rails & rake file by adding as : #!/usr/bin/env ruby
   	
-# 4. Downloaded and ran below commands as part of Amazon Active storage installation:
+#  Downloaded and ran the below commands as part of Amazon Active storage installation:
 
 	rails active_storage:install
 	rails generate scaffold post title:string body:string
 
-# 5. Modified Schema file after installation:
+#  Modified Schema file after installation:
 
      ActiveRecord::Schema.define(version: 2021_02_21_213506) do
      
@@ -122,7 +122,7 @@ Things you may want to cover:
      end
        
 
-# 6. Configured the credentials.yml.enc file to add AWS credentials:
+#  Configured the credentials.yml.enc file to add AWS credentials:
 
     ran below command: EDITOR="code --wait" bin/rails credentials:edit
 
@@ -140,7 +140,7 @@ In order to re-generate the cred file and open it rean below commands:
       prod:
         bucket: "BUCKET-NAME-PROD"
     
-# 7. Added below details in storage.yaml file
+#  Added below details in storage.yaml file
 
     amazon_dev:
       service: S3
@@ -158,20 +158,20 @@ In order to re-generate the cred file and open it rean below commands:
       region: <%= Rails.application.credentials.aws[:region] %>
       bucket: <%= Rails.application.credentials.aws[:prod][:bucket] %>
  
-# 8. Modified both production.rb and develppment .rb to add below lines:
+#  Modified both production.rb and develppment .rb to add below lines:
 
     config.active_storage.service = :amazon_prod
 
     config.active_storage.service = :amazon_dev
 
-# 9. AWS S3 Bucket creation
+#  AWS S3 Bucket creation
 * Logged into AWS console via AWS Educate account
-* Created a bucket in S3 named as : photobooth-rubyonrails
-* Uploaded all the  Photosite images in S3 bucket and made each images public (referred QwikLabs Tuitorial for S3 bucket)
+* Created a bucket in S3 named as::photobooth-rubyonrails
+* Uploaded all the  Photosite images in the **S3** bucket and made each image public (referred QwikLabs Tutorial for S3 bucket)
 
-# 9. Docker set up in local machine
-* Launched Docker from terminal 
-* Changed path to the directory where code for Photosite applicatiion on rails is stored
+#  Docker set up in the local machine
+* Launched **Docker** from terminal 
+* Changed path to the directory where code for Photosite application on rails is stored
 * Created Dockerfile as shown below:
 		
 
@@ -199,7 +199,7 @@ In order to re-generate the cred file and open it rean below commands:
 		COPY . /usr/src/app
 		
 
-* After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using below command:
+* After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using the below command:
 	
 		docker build -t sample .
 	
@@ -211,8 +211,8 @@ In order to re-generate the cred file and open it rean below commands:
 
 		docker run -p 3000:3000 -e AWS_ACCESS_KEY_ID=<> -e AWS_SECRET_ACCESS_KEY=<> -e AWS_SESSION_TOKEN=<> -e REGISTRY_STORAGE_S3_REGION=us-east-1 -e REGISTRY_STORAGE_S3_BUCKET=photosite-on-rubyrails sample
 
-* Application was up and running on local host: localhost:3000/index/
-* Once application was up and running on local pushed the image to  DockerHub from where EC2 instance could fetch the image:
+* Application was up and running on:: localhost:3000/index/
+* Once application was up and running on local pushed the image to  DockerHub from where **EC2** instance could fetch the image:
 	
 		Using image id tag the image:
 		
@@ -223,33 +223,34 @@ In order to re-generate the cred file and open it rean below commands:
 		
 		docker push basudha947/sample
 
-# 9. Launch AWS EC2 instance:
+#  Launch AWS EC2 instance:
 
-* Logged into AWS console via AWS Educate account
-* Launched an EC2 instance with below configuration:
+* Logged into **AWS console** via AWS Educate account
+* Launched an EC2 instance with the below configuration:
 
 
-		Amazon Machine Image:: Amazon Linux 2 AMI as 
-		Instance Type::t3.micro
-		Configuration Security Group: Added new rule for Custom SSH with port 0-3000
-		Review Instance Launch: Generated a new key pair::EC2-docker.pem and downloaded it		
+		**Amazon Machine Image**: Amazon Linux 2 AMI as 
+		**Instance Type**:t3.micro
+		**Configuration Security Group**: Added new rule for Custom SSH with port 0-3000
+		**Review Instance Launch**: Generated a new key pair::EC2-docker.pem and downloaded it		
 		
-* Once EC2 insatnce was launched clicked into "View instances" to check the status of the instance created
+* Once **EC2** instance was launched clicked into **View instances** to check the status of the instance created
 
-# 9. Created IAM role & added  this role to EC2 instance so that EC2 instance could have full access to S3 buckets 
+#  Created IAM role & added this role to EC2 instance 
 
-* A new IAM role is required to connect S3 from EC2 instance so that when the Web application is launched on EC2 instance, EC2 instance could access to S3 bucket
-* From AWS-Console created a new role "IAM-->Roles-->Create Role" with below configuration:
-		Choose a use case: EC2
-		FilterPolicies: AmazonS3FullAccess
-		RoleName: Full_S3_access_from_EC2
+* A new **IAM role** is required to connect **S3** from **EC2** instance so that when the Web application is launched on EC2 instance, EC2 instance could access to S3 bucket
+* From AWS-Console created a new role **IAM**-->**Roles**-->**Create Role** with the below configuration:
+
+		**Choose a use case**: EC2
+		**FilterPolicies**: AmazonS3FullAccess
+		**RoleName**: Full_S3_access_from_EC2
 		
-* From AWS-Console  "EC2-->Instances-->Select the instance created above-->Actions-->Security-->Modify IAM Role" then select Full_S3_access_from_EC2 from drop down and "Save" it.
+* From AWS-Console  **EC2**-->**Instances**-->**Select the instance created above**-->**Actions**-->**Security**-->**Modify IAM Role** then select **Full_S3_access_from_EC2** from drop down and **Save** it.
 
-# 9. Connect EC2 instance, download Docker, pull Docker imahe from Docker Hub and run the Rails application on EC2 instance:
+#  Connect EC2 instance, download Docker, pull Docker image from Docker Hub, and run the Rails application on an EC2 instance:
 
-* Select the EC2 insatnce created for Rails application and click on Connect.
-* A new tab opens where the below commands are given in order to connect EC2 from terminal:
+* Select the EC2 instance created for the Rails application and click on Connect.
+* A new tab opens where the below commands are given in order to connect EC2 from the terminal:
 		instance ID
 
 		<instance>
@@ -265,15 +266,15 @@ In order to re-generate the cred file and open it rean below commands:
 
  		ssh -i "EC2-docker.pem" ec2-user@XXXX.compute-1.amazonaws.com 
 * Created a new folder on Desktop as EC2
-* Moved the EC2-docker.pem file from  Downloads to EC2 folder
+* Moved the **EC2-docker.pem **file from  Downloads to EC2 folder
 * Open terminal changed path to cd /Users/Basudha/Desktop/EC2
 * Within this path ran below commands:
 	
-	Changed the permission for EC2-docker.pem file :
-		chmod 400 EC2-docker.pem
+		Changed the permission for EC2-docker.pem file :
+			chmod 400 EC2-docker.pem
 		
-	Then SSH-ed to the  above path to connect to  EC2 instance:
-		ssh -i "EC2-docker.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
+		Then SSH-ed to the  above path to connect to  EC2 instance:
+			ssh -i "EC2-docker.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
 		
 	Once securely connected to the EC2 instance and ran the following commands to install Docker:
 	
@@ -317,27 +318,4 @@ In order to re-generate the cred file and open it rean below commands:
 	
 	Once docker image is successfully running, click  on the Public IPv4 address with :3000
 
-Congratulations! Rails application for Photosite is up and running 
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-* Uploaded all the  Photosite images in S3 bucket and made each images public (referred QwikLabs Tuitorial for S3 bucket)
-https://runnable.com/docker/rails/dockerize-your-ruby-on-rails-application
-https://medium.com/craft-academy/encrypted-credentials-in-ruby-on-rails-9db1f36d8570
-https://medium.com/@aidan.hallett/reading-environment-variables-from-s3-in-a-docker-container-22599042207b
-
-PhotositeS3Policy
+**Congratulations**! Rails application for Photosite is up and running.
