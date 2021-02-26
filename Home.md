@@ -229,10 +229,10 @@ In order to re-generate the cred file and open it rean below commands:
 * Launched an EC2 instance with the below configuration:
 
 
-		**Amazon Machine Image**: Amazon Linux 2 AMI as 
-		**Instance Type**:t3.micro
-		**Configuration Security Group**: Added new rule for Custom SSH with port 0-3000
-		**Review Instance Launch**: Generated a new key pair::EC2-docker.pem and downloaded it		
+		Amazon Machine Image: Amazon Linux 2 AMI as 
+		Instance Type:t3.micro
+		Configuration Security Group: Added new rule for Custom SSH with port 0-3000
+		Review Instance Launch: Generated a new key pair::EC2-docker.pem and downloaded it		
 		
 * Once **EC2** instance was launched clicked into **View instances** to check the status of the instance created
 
@@ -241,9 +241,9 @@ In order to re-generate the cred file and open it rean below commands:
 * A new **IAM role** is required to connect **S3** from **EC2** instance so that when the Web application is launched on EC2 instance, EC2 instance could access to S3 bucket
 * From AWS-Console created a new role **IAM**-->**Roles**-->**Create Role** with the below configuration:
 
-		**Choose a use case**: EC2
-		**FilterPolicies**: AmazonS3FullAccess
-		**RoleName**: Full_S3_access_from_EC2
+		Choose a use case: EC2
+		FilterPolicies: AmazonS3FullAccess
+		RoleName: Full_S3_access_from_EC2
 		
 * From AWS-Console  **EC2**-->**Instances**-->**Select the instance created above**-->**Actions**-->**Security**-->**Modify IAM Role** then select **Full_S3_access_from_EC2** from drop down and **Save** it.
 
