@@ -86,12 +86,14 @@ Things you may want to cover:
 * > Sometimes the credentials.yml.enc might get corrupted. In such a scenario one can re-generate the credential file with the below command:
 
      _to create a new master key with credentials_
-        rails credentials: edit 
+
+        * rails credentials: edit 
 
 * > Then edit it to add AWS credentials using the below command:
    
      _Then run this to edit the cred file and added_
-        EDITOR="vim" bin/rails credentials:edit 
+
+        * EDITOR="vim" bin/rails credentials:edit 
 
 * > AWS credentials has been added in below format:
      aws:
