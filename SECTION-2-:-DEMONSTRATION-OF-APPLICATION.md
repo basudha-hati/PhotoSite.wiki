@@ -1,0 +1,32 @@
+### This section shows how our application works.
+
+Our application is deployed on AWS EC2 and uses S3 for photos storage . 
+Our application also uses docker container for deployment which is explained in section 1. 
+
+### Screen shots from Shivani Pathak()
+* > > `fig 1 : S3 bucket for photos`
+* > > `fig 2 : Docker image of the application in Docker Hub`
+* > > `fig 3 : EC2 instance`
+* > > `fig 4 : SSH connection to EC2 instance `
+* > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+* > > `Fig 6 : Application Users Page`
+* > > `Fig 7 : Application Photos and Comments Page`
+
+### Screen shots from Basudha Hati()
+* > > `fig 1 : S3 bucket for photos`
+* > > `fig 2 : Docker image of the application in Docker Hub`
+* > > `fig 3 : EC2 instance`
+* > > `fig 4 : SSH connection to EC2 instance `
+* > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+* > > `Fig 6 : Application Users Page`
+* > > `Fig 7 : Application Photos and Comments Page`
+
+### Screen shots from Anu Parmar()
+* > > `fig 1 : S3 bucket for photos`
+* > > `fig 2 : Docker image of the application in Docker Hub`
+* > > `fig 3 : EC2 instance`
+* > > `fig 4 : SSH connection to EC2 instance `
+* > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+* > > `Fig 6 : Application Users Page`
+* > > `Fig 7 : Application Photos and Comments Page`
+
