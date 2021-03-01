@@ -1,6 +1,6 @@
 ### This section shows how our application works.
 
-Our application is deployed on **AWS EC2** instance and it uses **AWS S3 ** bucket for photos storage. 
+Our application is deployed on **AWS EC2** instance and it uses **AWS S3** bucket for photos storage. 
 We have containerized our application by deploying our Rails application into a Docker Container Docker. Finally, we have deployed the Docker Container into our **AWS EC2** instance.  Further details are available in Section 1.
 
 ### Screen shots from Shivani Pathak()
