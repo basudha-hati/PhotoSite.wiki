@@ -22,11 +22,36 @@ We have containerized our application by deploying our Rails application into a 
 * > > `Fig 7 : Application Photos and Comments Page`
 
 ### Screen shots from Anu Parmar()
-* > > `fig 1 : S3 bucket for photos`
+* > > `fig 1 : S3 bucket for photos` 
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/S3%20Bucket%20_%20Anu%20Parmar.png)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Images%20in%20S3%20Bucket%20_%20Anu%20Parmar.png)
+
+
 * > > `fig 2 : Docker image of the application in Docker Hub`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Docker%20Hub%20_%20Anu%20Parmar.png)
+
 * > > `fig 3 : EC2 instance`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/EC2%20instance%20_%20Anu%20Parmar.png)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/EC2%20instance%20Details_%20Anu%20Parmar.png)
+
 * > > `fig 4 : SSH connection to EC2 instance `
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/SSH%20connect%20to%20EC2_Anu%20Parmar.png)
+
 * > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Docker%20image%20run%20on%20EC2_%20Anu%20Parmar.png)
+
 * > > `Fig 6 : Application Users Page`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Application%20on%20EC2%20_Users%20_%20Anu%20Parmar%20.png)
+
 * > > `Fig 7 : Application Photos and Comments Page`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Application%20on%20EC2%20Photos%20_%20Anu%20Parmar.png)
 
