@@ -55,4 +55,8 @@ The file file.json is a JSON document that contains the required information.
 
 `aws ec2 cancel-export-task --export-task-id export-i-1234567890abcdef0`
 
+### What are the cost involved?
+
+There is a standard charge of [Amazon S3 rates](https://aws.amazon.com/s3/pricing/) for the bucket where the exported VM is stored when the instance is exported. In addition, there might be a small charge for the temporary use of an Amazon EBS snapshot. 
+
       
