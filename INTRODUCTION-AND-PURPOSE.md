@@ -146,7 +146,7 @@ This project is implemented using the following :
 		Then SSH-ed to the  above path to connect to  EC2 instance:
 			ssh -i "EC2-docker.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
 		
-	        Once securely connected to the EC2 instance and ran the following commands to install Docker:
+* > Once securely connected to the EC2 instance and ran the following commands to install Docker:
 	
 		     // update
 		     sudo yum update -y
