@@ -136,15 +136,15 @@ This project is implemented using the following :
  		ssh -i "EC2-docker.pem" ec2-user@XXXX.compute-1.amazonaws.com 
 
 * Created a new folder on Desktop as EC2
-* Moved the **EC2-docker.pem** file from  Downloads to EC2 folder
+* Moved the **Docker-EC2.pem** file from  Downloads to EC2 folder
 * Open terminal changed path to cd /Users/Basudha/Desktop/EC2
 * Within this path ran below commands:
 	
-		Changed the permission for EC2-docker.pem file :
-			chmod 400 EC2-docker.pem
+		Changed the permission for Docker-EC2.pem file :
+			chmod 400 Docker-EC2.pem
 		
 		Then SSH-ed to the  above path to connect to  EC2 instance:
-			ssh -i "EC2-docker.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
+			ssh -i "Docker-EC2.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
 		
 * > Once securely connected to the EC2 instance and ran the following commands to install Docker:
 	
@@ -178,13 +178,13 @@ This project is implemented using the following :
 		sudo docker login --username basudha947 --password-stdin < ./password
 		
 		//Pull the Docker image for Photosite 
-		docker pull basudha947/sample:firsttry
+		docker pull basudha947/websystems:photosite
 		
 		//check the image
 		docker images
 		
 		//run the docker image
-		docker run -p 3000:3000 basudha947/sample:firsttry
+		docker run -p 3000:3000 basudha947/websystems:photosite
 	
 * Once docker image is successfully running, click  on the Public IPv4 address with `<>:3000\users\index`
 
