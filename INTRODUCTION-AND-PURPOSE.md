@@ -93,4 +93,101 @@ This project is implemented using the following :
 		
 		docker push basudha947/sample
 
+##  Launch AWS EC2 instance:
 
+* Logged into **AWS console** via AWS Educate account
+* Launched an EC2 instance with the below configuration:
+
+
+		Amazon Machine Image: Amazon Linux 2 AMI as 
+		Instance Type:t3.micro
+		Configuration Security Group: Added new rule for Custom SSH with port 0-3000
+		Review Instance Launch: Generated a new key pair::EC2-docker.pem and downloaded it		
+		
+* Once **EC2** instance was launched clicked into **View instances** to check the status of the instance created
+
+##  Creation of IAM role for AWS S3 & EC2 instance 
+
+* A new **IAM role** is required to connect **S3** from **EC2** instance so that when the Web application is launched on EC2 instance, EC2 instance could access to S3 bucket
+* From AWS-Console created a new role `IAM-->Roles-->Create Role` with the below configuration:
+
+		Choose a use case: EC2
+		FilterPolicies: AmazonS3FullAccess
+		RoleName: Full_S3_access_from_EC2
+		
+* From AWS-Console  `EC2-->Instances-->Select the instance created above-->Actions-->Security-->Modify IAM Role` then select **Full_S3_access_from_EC2** from drop down and **Save** it.
+
+##  Launch Rails application an EC2 instance:
+
+* Select the EC2 instance created for the Rails application and click on Connect.
+* A new tab opens where the below commands are given in order to connect EC2 from the terminal:
+
+		instance ID
+
+		<instance>
+		Open an SSH client.
+		Locate your private key file. The key used to launch this instance is EC2-docker.pem
+		Run this command, if necessary, to ensure your key is not publicly viewable.
+
+ 			chmod 400 EC2-docker.pem
+		Connect to your instance using its Public DNS:
+
+ 		ec2-XXXX.compute-1.amazonaws.com
+		Example:
+
+ 		ssh -i "EC2-docker.pem" ec2-user@XXXX.compute-1.amazonaws.com 
+
+* Created a new folder on Desktop as EC2
+* Moved the **EC2-docker.pem** file from  Downloads to EC2 folder
+* Open terminal changed path to cd /Users/Basudha/Desktop/EC2
+* Within this path ran below commands:
+	
+		Changed the permission for EC2-docker.pem file :
+			chmod 400 EC2-docker.pem
+		
+		Then SSH-ed to the  above path to connect to  EC2 instance:
+			ssh -i "EC2-docker.pem" ec2-user@XXXX.us-east-2.compute-1.amazonaws.com 
+		
+	        Once securely connected to the EC2 instance and ran the following commands to install Docker:
+	
+		     // update
+		     sudo yum update -y
+		
+		    // install most recent package
+		    sudo amazon-linux-extras install docker
+		
+		    // start the service docker
+		    sudo service docker start
+		
+		    // add the ec2-docker user to the group
+		    sudo usermod -a -G docker ec2-user
+		
+		    // you need to logout to take affect
+		    logout
+		
+		    // login again
+		    ssh -i "ec2-docker.pem" ec2-user@XXX.us-east-2.compute.amazonaws.com
+		
+		    // check the docker version
+		    docker --version
+		
+* Once Docker gets successfully installed login and pull the Docker image from Docker Hub:
+	
+		// create password fileto  store password
+		vi password
+		
+		//login to Docker 
+		sudo docker login --username basudha947 --password-stdin < ./password
+		
+		//Pull the Docker image for Photosite 
+		docker pull basudha947/sample:firsttry
+		
+		//check the image
+		docker images
+		
+		//run the docker image
+		docker run -p 3000:3000 basudha947/sample:firsttry
+	
+* Once docker image is successfully running, click  on the Public IPv4 address with `<>:3000\users\index`
+
+* Congratulations! Rails application for Photosite is up and running.
