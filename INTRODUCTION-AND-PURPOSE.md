@@ -80,16 +80,16 @@ This project is implemented using the following :
 ### Pushing the docker image to Docker Hub
 * Once application is up and running on local pushed the image to  DockerHub from where **EC2** instance could fetch the image:
 	
-		Using image id tag the image:
+* > Using image id to tag the image:
 		
-		docker images
+         docker images
 
-		docker tag <IMAGE ID> <REPOSITORY>:<TAG NAME>
-                for example : docker tag 9b3d0253e303 basudha947/sample:example
+         docker tag <IMAGE ID> <REPOSITORY>:<TAG NAME>
+         for example : docker tag 9b3d0253e303 basudha947/websystems:photosite
 		
-		Then push the image to the repository:
+* > Then push the image to the Docker Hub repository:
 		
-		docker push basudha947/sample
+         docker push basudha947/websystems
 
 ##  Launch AWS EC2 instance:
 
