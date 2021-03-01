@@ -88,7 +88,7 @@ Things you may want to cover:
 * > Sometimes the credentials.yml.enc gets corrupted. In such a scenario one needs to delete both can re-generate the credentials.yml.enc and master.key and ran the below  commands to regenerate both credentials  file with a new master key the below command:
 
 
-        rails credentials: edit 
+        rails credentials:edit 
 
 * > Then edit it to add AWS credentials using the below command:
    
