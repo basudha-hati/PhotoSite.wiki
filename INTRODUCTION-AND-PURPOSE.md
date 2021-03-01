@@ -58,24 +58,22 @@ This project is implemented using the following :
 
 * After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using the below command:
 	
-		docker build -t <image-name-in-lowercase> .
-                for example : docker build -t photosite .
+       docker build -t <image-name-in-lowercase> .
+       for example : docker build -t photosite .
 	
-* Checked the created image using below command:
+* Once the image gets created use the below command to check existing images on the docker:
 	
-		docker images
+       docker images
 
-                It'll display existing images on the system as follows:
-
-                REPOSITORY            TAG        IMAGE ID       CREATED         SIZE
-                anuparmar/photosite   latest   5fb62fcba376   10 hours ago    1.31GB
-                basudha947/sample     latest   9b3d0253e303   12 hours ago    1.31GB
-                shivani/photosite1    latest   d0c458d9dc71   14 hours ago    1.31GB
+       REPOSITORY            TAG        IMAGE ID       CREATED         SIZE
+       anuparmar/photosite   latest   5fb62fcba376   10 hours ago    1.31GB
+       basudha947/sample     latest   9b3d0253e303   12 hours ago    1.31GB
+       shivani/photosite1    latest   d0c458d9dc71   14 hours ago    1.31GB
 	
 * Run the docker image:
 
-		docker run -p 3000:3000 <image-name-in-lowercase>
-                for example : docker run -p 3000:3000 photosite
+        docker run -p 3000:3000 <image-name-in-lowercase>
+        for example : docker run -p 3000:3000 photosite
 
 * Application is now up and running on: `localhost:3000/users/index/` 
 
