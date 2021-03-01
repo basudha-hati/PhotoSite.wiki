@@ -93,15 +93,15 @@ Things you may want to cover:
 
         * EDITOR="vim" bin/rails credentials:edit 
 
-* > AWS credentials has been added in below format:
-     aws:
-      access_key_id: "XXXX"
-      secret_access_key: "XXXX"
-      region: "us-east-1"
-      dev:
-        bucket: "BUCKET-NAME-DEV"
-      prod:
-        bucket: "BUCKET-NAME-PROD"
+* > AWS credentials which is added in the crendential file is of below format:
+     * aws:
+*       access_key_id: "XXXX"
+*       secret_access_key: "XXXX"
+*       region: "us-east-1"
+*       dev:
+*         bucket: "BUCKET-NAME-DEV"
+*       prod:
+*         bucket: "BUCKET-NAME-PROD"
     
 #  Added AWS details in storage.yaml file
 
