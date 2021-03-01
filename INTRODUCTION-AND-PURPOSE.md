@@ -148,19 +148,19 @@ This project is implemented using the following :
 		
 * > Once securely connected to the EC2 instance and ran the following commands to install Docker:
 	
-        // update
+        // update the installed packages and package cache on the instance.
         sudo yum update -y
 		
-        // install most recent package
+        // install the most recent Docker Engine package
         sudo amazon-linux-extras install docker
 		
-        // start the service docker
+        // start the docker service
         sudo service docker start
 		
-        // add the ec2-docker user to the group
+        // add the ec2-user to the docker group so that one can execute Docker commands without using sudo
         sudo usermod -a -G docker ec2-user
 		
-        // you need to logout to take affect
+        // log out and log back in again to pick up the new docker group permissions
         logout
 		
         // login again
