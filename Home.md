@@ -81,9 +81,12 @@ Things you may want to cover:
 
 #  Configured the credentials.yml.enc file to add AWS credentials:
 
-    ran below command: EDITOR="code --wait" bin/rails credentials:edit
 
-* > Ruby by default generates a credentials file that is encrypted along with a master key that is unique to each application. Sometimes the credentials.yml.enc gets corrupted. In such a scenario one needs to delete both can re-generate the credentials.yml.enc and master.key and ran the below  commands to regerate both credentials  file with a new master key the below command:
+* > Ruby by default generates a credentials file that is encrypted along with a master key that is unique for each file. Run below command to edit the credentials file:
+
+         * EDITOR="code --wait" bin/rails credentials:edit
+
+* > Sometimes the credentials.yml.enc gets corrupted. In such a scenario one needs to delete both can re-generate the credentials.yml.enc and master.key and ran the below  commands to regenerate both credentials  file with a new master key the below command:
 
 
         * rails credentials: edit 
