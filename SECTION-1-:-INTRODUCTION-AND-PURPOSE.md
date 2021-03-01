@@ -1,4 +1,4 @@
-# PHOTOSITE in Ruby on rails deployed on AWS EC2
+## PHOTOSITE in Ruby on rails deployed on AWS EC2
 
 The Purpose of this project is to create a photo sharing site in Ruby on rails . This website has users, photos and comments related to each user implemented with the data that is pre-entered into SQL-Lite database. As of now, for the implementation of this project, data is manually entered into the database by the administrator. 
 
@@ -24,10 +24,9 @@ This project is implemented using following :
 
 ### URL to Youtube Video
 
+## How to create a Docker Container
 
-# How to create a Docker Container
-
-##  Docker set up in the local machine
+### Docker set up in the local machine
 * Launched **Docker** from terminal 
 * Change path to the directory where code for Photosite application on rails is stored
 * Create Dockerfile as shown below:
@@ -80,7 +79,7 @@ This project is implemented using following :
 
 * Application is now up and running on: `localhost:3000/users/index/` 
 
-## Pushing the docker image to Docker Hub
+### Pushing the docker image to Docker Hub
 * Once application is up and running on local pushed the image to  DockerHub from where **EC2** instance could fetch the image:
 	
 		Using image id tag the image:
