@@ -148,26 +148,26 @@ This project is implemented using the following :
 		
 * > Once securely connected to the EC2 instance and ran the following commands to install Docker:
 	
-		     // update
-		     sudo yum update -y
+        // update
+        sudo yum update -y
 		
-		    // install most recent package
-		    sudo amazon-linux-extras install docker
+        // install most recent package
+        sudo amazon-linux-extras install docker
 		
-		    // start the service docker
-		    sudo service docker start
+        // start the service docker
+        sudo service docker start
 		
-		    // add the ec2-docker user to the group
-		    sudo usermod -a -G docker ec2-user
+        // add the ec2-docker user to the group
+        sudo usermod -a -G docker ec2-user
 		
-		    // you need to logout to take affect
-		    logout
+        // you need to logout to take affect
+        logout
 		
-		    // login again
-		    ssh -i "ec2-docker.pem" ec2-user@XXX.us-east-2.compute.amazonaws.com
+        // login again
+        ssh -i "ec2-docker.pem" ec2-user@XXX.us-east-2.compute.amazonaws.com
 		
-		    // check the docker version
-		    docker --version
+        // check the docker version
+        docker --version
 		
 * Once Docker gets successfully installed login and pull the Docker image from Docker Hub:
 	
