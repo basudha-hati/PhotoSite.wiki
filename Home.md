@@ -53,44 +53,11 @@ Things you may want to cover:
     end
     
 #  Modified the rails & rake file by adding as : #!/usr/bin/env ruby
-  	
-#  Downloaded and ran the below commands as part of Amazon Active storage installation:
 
-	rails active_storage:install
-	rails generate scaffold post title:string body:string
-
-#  Modified Schema file after installation:
+#  Schema file generated:
 
      ActiveRecord::Schema.define(version: 2021_02_21_213506) do
-     
-      create_table "active_storage_attachments", force: :cascade do |t|
-        t.string "name", null: false
-        t.string "record_type", null: false
-        t.integer "record_id", null: false
-        t.integer "blob_id", null: false
-        t.datetime "created_at", null: false
-        t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
-        t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
-      end
-     
-      create_table "active_storage_blobs", force: :cascade do |t|
-        t.string "key", null: false
-        t.string "filename", null: false
-        t.string "content_type"
-        t.text "metadata"
-        t.string "service_name", null: false
-        t.bigint "byte_size", null: false
-        t.string "checksum", null: false
-        t.datetime "created_at", null: false
-        t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-      end
-     
-      create_table "active_storage_variant_records", force: :cascade do |t|
-        t.integer "blob_id", null: false
-        t.string "variation_digest", null: false
-        t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-      end
-     
+          
       create_table "comments", force: :cascade do |t|
         t.date "date_time"
         t.string "comment_text"
@@ -103,22 +70,12 @@ Things you may want to cover:
         t.date "date_time"
         t.string "file_name"
       end
-     
-      create_table "posts", force: :cascade do |t|
-        t.string "title"
-        t.string "body"
-        t.datetime "created_at", precision: 6, null: false
-        t.datetime "updated_at", precision: 6, null: false
-      end
-     
+          
       create_table "users", force: :cascade do |t|
         t.string "first_name"
         t.string "last_name"
       end
-     
-      add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-      add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-      add_foreign_key "photos", "users"
+           add_foreign_key "photos", "users"
      end
        
 
@@ -126,11 +83,17 @@ Things you may want to cover:
 
     ran below command: EDITOR="code --wait" bin/rails credentials:edit
 
-In order to re-generate the cred file and open it rean below commands:
+Sometimes the credentials.yml.enc might getcorrupted. In such a scenario one can re-generate the credential file with the below command:
 
-    rails credentials:edit #to create a new master key with credentials
-    EDITOR="vim" bin/rails credentials:edit #Then run this to edit the cred file and added:
- 
+    #to create a new master key with credentials
+    rails credentials: edit 
+
+Then edit it to add AWS credentials using the below command:
+   
+    #Then run this to edit the cred file and added:
+    EDITOR="vim" bin/rails credentials:edit 
+
+AWS credentials has been added in below format:
      aws:
       access_key_id: "XXXX"
       secret_access_key: "XXXX"
@@ -140,7 +103,7 @@ In order to re-generate the cred file and open it rean below commands:
       prod:
         bucket: "BUCKET-NAME-PROD"
     
-#  Added below details in storage.yaml file
+#  Added AWS details in storage.yaml file
 
     amazon_dev:
       service: S3
@@ -158,11 +121,6 @@ In order to re-generate the cred file and open it rean below commands:
       region: <%= Rails.application.credentials.aws[:region] %>
       bucket: <%= Rails.application.credentials.aws[:prod][:bucket] %>
  
-#  Modified both production.rb and develppment .rb to add below lines:
-
-    config.active_storage.service = :amazon_prod
-
-    config.active_storage.service = :amazon_dev
 
 #  AWS S3 Bucket creation
 * Logged into AWS console via AWS Educate account
