@@ -9,15 +9,15 @@ Things you may want to cover:
 
 ` System dependencies`
 
-` Creation of **S3** bucket under AWS-Console`
+` Creation of S3 bucket under AWS-Console`
 
-` Creating Docker image`
+` Contenarization of Rails application in Docker`
 
-` Creating **EC2** instance`
+` Creation od AWS EC2 instance`
 
-` Installing Docker on **EC2** instance`
+` Installment of Docker on EC2 instance`
 
-`* Run Photosite web application on Rails within EC2 instance from **Docker**`
+` Launching Photosite application using Docker container deployed within EC2 instance`
 
 
 
