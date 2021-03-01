@@ -5,19 +5,19 @@ application up and running.
 
 Things you may want to cover:
 
-* Rails Application Set up
+`* Rails Application Set up`
 
-* System dependencies
+`* System dependencies`
 
-* Creation of **S3** bucket under AWS-Console
+`* Creation of **S3** bucket under AWS-Console`
 
-* Creating Docker image
+`* Creating Docker image`
 
-* Creating **EC2** instance
+`* Creating **EC2** instance`
 
-* Installing Docker on **EC2** instance
+`* Installing Docker on **EC2** instance`
 
-* Run Photosite web application on Rails within EC2 instance from **Docker**
+`* Run Photosite web application on Rails within EC2 instance from **Docker**`
 
 
 
