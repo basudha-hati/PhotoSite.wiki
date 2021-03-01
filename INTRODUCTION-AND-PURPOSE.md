@@ -1,25 +1,25 @@
 ## PHOTOSITE in Ruby on rails deployed on AWS EC2
 
-The Purpose of this project is to create a photo sharing site in Ruby on rails . This website has users, photos and comments related to each user implemented with the data that is pre-entered into SQL-Lite database. As of now, for the implementation of this project, data is manually entered into the database by the administrator. 
+The purpose of this project is to create a photo-sharing site in Ruby on rails. This website has users, photos, and comments related to each user implemented with the data that is pre-entered into SQL-Lite database with photos stored in AWS S3 bucket. As of now, for the implementation of this project, data is manually entered into the database by the administrator. 
 
 
-### Our project have following two URLs:
+### Our project has the following two URLs:
 
 * > The first URL is `/users/index` 
-When our application hit this URL it returns the list of all users present in the database. The user name is a link which on clicking displays the photos and comments for that user . 
+When our application hits this URL it returns the list of all users present in the database. The user name is a link which on clicking displays the photos and comments for that user. 
 
 
 
 * > The second URL is `/photos/index/id`
-When user clicks on user first name link in the above mentioned URL , then it gets directed to this URL which gets the photos for that respective user. `User` gets identified with the attribute `id` which is passed as a parameter to the URL.  
+When a user clicks on the user's first name link in the above-mentioned URL, then it gets directed to this URL which gets the photos for that respective user. `User` gets identified with the attribute `id` which is passed as a parameter to the URL.  
 
 
-This project is implemented using following :
+This project is implemented using the following :
 * Ruby on rails
 * SQL-lite DB
-* AWS EC2
-* S3
+* AWS S3
 * Docker
+* AWS EC2
 
 
 ### URL to Youtube Video
