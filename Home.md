@@ -21,7 +21,7 @@ Things you may want to cover:
 
 
 
-#  Modified the Gemfile and added below contents:
+##  Modified the Gemfile and added below contents:
 		gem 'aws-sdk-s3', require: false
 		gem 'ox'
 		gem 'uuid', '~> 2.3', '>= 2.3.8'
@@ -32,7 +32,7 @@ Things you may want to cover:
     bundle update
 
 
-#  Modified photo_controller.rb to add below lines to connect to S3:
+##  Modified photo_controller.rb to add below lines to connect to S3:
 
 
 	require 'rubygems'
@@ -41,20 +41,18 @@ Things you may want to cover:
 	require 'uuid'
 	
 	s3_client = Aws::S3::Client.new(region: 'us-east-1')
-    signer = Aws::S3::Presigner.new(client: s3_client)
-    @photos.each do |photo|
-      fname = photo.file_name
-      url = signer.presigned_url(
+        signer = Aws::S3::Presigner.new(client: s3_client)
+        @photos.each do |photo|
+        fname = photo.file_name
+        url = signer.presigned_url(
         :get_object,
         bucket: 'photobooth-rubyonrails',
         key: fname
       )
       photo.file_name = url
-    end
     
-#  Modified the rails & rake file by adding as : #!/usr/bin/env ruby
 
-#  Schema file generated:
+##  After Database migration below Schema file gets generated:
 
      ActiveRecord::Schema.define(version: 2021_02_21_213506) do
           
@@ -79,7 +77,7 @@ Things you may want to cover:
      end
        
 
-#  Configured the credentials.yml.enc file to add AWS credentials:
+##  Configured the credentials.yml.enc file to add AWS credentials:
 
 
 * > Ruby by default generates a credentials file that is encrypted along with a master key that is unique for each file. Run below command to edit the credentials file:
@@ -107,7 +105,7 @@ Things you may want to cover:
       prod:
          bucket: "BUCKET-NAME-PROD"
     
-#  Added AWS details in storage.yaml file
+##  Added AWS details in storage.yaml file
 
     amazon_dev:
       service: S3
@@ -126,64 +124,12 @@ Things you may want to cover:
       bucket: <%= Rails.application.credentials.aws[:prod][:bucket] %>
  
 
-#  AWS S3 Bucket creation
-* Logged into AWS console via AWS Educate account
-* Created a bucket in S3 named as::photobooth-rubyonrails
-* Uploaded all the  Photosite images in the **S3** bucket and made each image public (referred QwikLabs Tutorial for S3 bucket)
+##  AWS S3 Bucket creation
 
-#  Docker set up in the local machine
-* Launched **Docker** from terminal 
-* Changed path to the directory where code for Photosite application on rails is stored
-* Created Dockerfile as shown below:
-		
+* > Logged into AWS console via AWS Educate account
+* > Created a bucket in S3 named as::photobooth-rubyonrails
+* > Uploaded all the Photosite images in the **S3** bucket and made each image public (referred QwikLabs Tutorial for S3 bucket)
 
-		FROM ruby:3.0.0-preview2-buster
-		
-		# throw errors if Gemfile has been modified since Gemfile.lock
-		# RUN bundle config --global frozen 1
-		
-		RUN mkdir -p /usr/src/app
-		WORKDIR /usr/src/app
-		
-		EXPOSE 3000
-		CMD ["rails", "server", "-b", "0.0.0.0"]
-		
-		RUN apt-get update && apt-get install -y nodejs --no-install-recommends && rm -rf /var/lib/apt/lists/*
-		
-		COPY Gemfile /usr/src/app/
-		
-		# Uncomment the line below if Gemfile.lock is maintained outside of build process
-		# COPY Gemfile.lock /usr/src/app/
-		
-		
-		RUN bundle install
-		
-		COPY . /usr/src/app
-		
-
-* After creating the Dockerfile on the same path where the code for Rails application is lying, created the docker image using the below command:
-	
-		docker build -t sample .
-	
-* Checked the created using below command:
-	
-		docker images
-	
-* In order to connect Rails application to AWS S3 to fetch the photos passed AWS credentials from local system using below command:
-
-		docker run -p 3000:3000 -e AWS_ACCESS_KEY_ID=<> -e AWS_SECRET_ACCESS_KEY=<> -e AWS_SESSION_TOKEN=<> -e REGISTRY_STORAGE_S3_REGION=us-east-1 -e REGISTRY_STORAGE_S3_BUCKET=photosite-on-rubyrails sample
-
-* Application was up and running on:: localhost:3000/index/
-* Once application was up and running on local pushed the image to  DockerHub from where **EC2** instance could fetch the image:
-	
-		Using image id tag the image:
-		
-		docker images
-		docker tag <IMAGE ID> basudha947/sample:<TAG NAME>
-		
-		Then image to the repository:
-		
-		docker push basudha947/sample
 
 #  Launch AWS EC2 instance:
 
