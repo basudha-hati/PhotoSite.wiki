@@ -132,3 +132,4 @@ Things you may want to cover:
 * > Uploaded all the Photosite images in the **S3** bucket and made each image public (referred QwikLabs Tutorial for S3 bucket)
 
 
+
