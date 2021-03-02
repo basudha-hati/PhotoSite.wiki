@@ -11,9 +11,25 @@ We have containerized our application by deploying our Rails application into a 
 ![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_S3_bucket_2.PNG)
 
 * > > `fig 2 : Docker image of the application in Docker Hub`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_dockerhub.PNG)
+
 * > > `fig 3 : EC2 instance`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_EC2_instance.PNG)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_EC2_2.png)
+
 * > > `fig 4 : SSH connection to EC2 instance `
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_putty.PNG)
+
 * > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_pulling_docker_image_%20EC2.PNG)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/Shivani_docker_ec2.PNG)
+
 * > > `Fig 6 : Application Users Page`
 
 ![](https://github.com/basudha-hati/PhotoSite/blob/master/images/shivani_endpoint1.PNG)
