@@ -24,12 +24,36 @@ We have containerized our application by deploying our Rails application into a 
 
 ### Screen shots from Basudha Hati()
 * > > `fig 1 : S3 bucket for photos`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaS3Bucket.png)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaS3BucketImages.png)
+
 * > > `fig 2 : Docker image of the application in Docker Hub`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaDockerHubImage.png)
+
 * > > `fig 3 : EC2 instance`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaEC2Instance.png)
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaEC2InstanceConfig.png)
+
 * > > `fig 4 : SSH connection to EC2 instance `
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaEC2DockerInstall.png)
+
 * > > `fig 5 : Pulling image from Docker Hub and running the application on EC2`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaDockerPull.png)
+
 * > > `Fig 6 : Application Users Page`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaUser.png)
+
 * > > `Fig 7 : Application Photos and Comments Page`
+
+![](https://github.com/basudha-hati/PhotoSite/blob/master/images/BasudhaPhoto.png)
 
 ### Screen shots from Anu Parmar()
 * > > `fig 1 : S3 bucket for photos` 
